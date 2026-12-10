@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #052d1b;
+  --color-forest-dark: #032417;
+  --color-forest-light: #0c3d26;
+  --color-editorial-forest: #173f32;
+  --color-ivory: #f7f7ef;
+  --color-gold: #ffd21f;
+  --color-gold-dark: #d4a82f;
+  --color-gold-warm: #e5bc46;
+  --color-sand: #ecece0;
+  --color-olive: #64812b;
+  --color-leaf: #63804a;
+  --color-charcoal: #18251e;
+  --color-muted: #66736b;
+  --color-white: #ffffff;
+
+  --font-serif: "Century Gothic", var(--font-jost), var(--font-outfit), var(--font-malayalam), system-ui, sans-serif;
+  --font-sans: "Century Gothic", var(--font-jost), var(--font-outfit), var(--font-malayalam), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f7f7ef;
+    color: #18251e;
+  }
+
+  body {
+    font-family: "Century Gothic", var(--font-jost), var(--font-outfit), var(--font-malayalam), system-ui, sans-serif;
+    font-size: 11pt;
+    background-color: #f7f7ef;
+    color: #18251e;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Century Gothic", var(--font-jost), var(--font-outfit), var(--font-malayalam), system-ui, sans-serif;
+    font-weight: 700;
+    color: #052d1b;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+  }
+}
+
+.hero-seamless-gradient {
+  background: linear-gradient(
+    90deg,
+    #032417 0%,
+    #052d1b 28%,
+    rgba(5, 45, 27, 0.88) 38%,
+    rgba(5, 45, 27, 0.52) 48%,
+    rgba(5, 45, 27, 0.16) 58%,
+    transparent 78%
+  );
+}
+
+/* Subtle editorial divider */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(229, 188, 70, 0.45),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
