@@ -48,6 +48,18 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.positioning,
+  icons: {
+    icon: [
+      { url: "/images/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [
+      {
+        url: "/images/brand/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -57,10 +69,10 @@ export const metadata: Metadata = {
     description: siteConfig.positioning,
     images: [
       {
-        url: "/images/hero/hero-siddha.jpg",
+        url: "/images/brand/og-share.jpg",
         width: 1200,
-        height: 675,
-        alt: "Siddhashrama Sangha — Traditional Siddha Knowledge",
+        height: 630,
+        alt: "Siddhashrama Sangha — Traditional Siddha Knowledge & Ancient Alchemy",
       },
     ],
   },
@@ -68,7 +80,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} | Traditional Siddha Knowledge`,
     description: siteConfig.positioning,
-    images: ["/images/hero/hero-siddha.jpg"],
+    images: ["/images/brand/og-share.jpg"],
   },
   alternates: {
     canonical: "/",

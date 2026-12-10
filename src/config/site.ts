@@ -17,7 +17,8 @@ export const siteConfig = {
   },
   phone: "+91 7356565369",
   whatsappNumber: "917356565369",
-  domain: "https://siddhashramasangha.org", // Configurable production domain
+  domain:
+    process.env.NEXT_PUBLIC_SITE_URL || "https://siddhashrama-sangha.vercel.app", // Configurable production domain
   academy: {
     name: "Academy of Alchemists Foundation",
     location: "Thrissur, Kerala",
