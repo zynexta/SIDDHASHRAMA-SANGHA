@@ -22,12 +22,12 @@ export function Footer() {
         aria-hidden="true"
       />
 
-      <Container className="py-16 sm:py-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-          {/* Identity */}
-          <div className="lg:col-span-5">
+      <Container className="py-12 sm:py-16 lg:py-20">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+          {/* Identity Card (Card on Mobile/Tablet, Seamless on Desktop) */}
+          <div className="rounded-xl border border-forest/15 bg-white/90 p-5 shadow-sm lg:col-span-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
             <div className="flex items-center gap-3.5">
-              <div className="relative h-14 w-14 shrink-0 rounded-full border border-gold/30 bg-ivory p-1 shadow-sm">
+              <div className="relative h-12 w-12 shrink-0 rounded-full border border-gold/30 bg-ivory p-1 shadow-sm sm:h-14 sm:w-14">
                 <Image
                   src="/images/brand/logo.png"
                   alt={`${siteConfig.name} emblem`}
@@ -37,37 +37,37 @@ export function Footer() {
                 />
               </div>
               <div>
-                <p className="font-serif text-xl font-bold tracking-[0.08em] text-forest sm:text-2xl">
+                <p className="font-serif text-lg font-bold tracking-[0.08em] text-forest sm:text-2xl">
                   {siteConfig.name}
                 </p>
-                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-dark">
+                <p className="mt-1 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-gold-dark sm:text-[10px] sm:tracking-[0.18em]">
                   {siteConfig.descriptor}
                 </p>
               </div>
             </div>
 
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-charcoal/80">
+            <p className="mt-4 max-w-md text-xs leading-relaxed text-charcoal/80 sm:mt-5 sm:text-sm">
               {siteConfig.positioning}
             </p>
 
-            <p className="mt-5 border-l-2 border-gold/70 pl-3.5 text-xs italic text-forest/80">
+            <p className="mt-4 border-l-2 border-gold/70 pl-3.5 text-xs italic text-forest/80 sm:mt-5">
               {siteConfig.tagline}
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="lg:col-span-3">
+          {/* Explore Links Card (2-Column Grid on Mobile, Vertical List on Desktop) */}
+          <div className="rounded-xl border border-forest/15 bg-white/90 p-5 shadow-sm lg:col-span-3 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
             <h3 className="font-serif text-lg font-bold text-forest">
               Explore
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs sm:text-sm lg:block lg:space-y-2.5">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     className="group inline-flex items-center gap-1.5 text-charcoal/80 transition-colors hover:text-forest"
                   >
-                    <span className="h-1 w-1 rounded-full bg-gold/60 transition-colors group-hover:bg-forest" />
+                    <span className="h-1 w-1 shrink-0 rounded-full bg-gold/60 transition-colors group-hover:bg-forest" />
                     <span>{link.label}</span>
                   </Link>
                 </li>
@@ -77,14 +77,14 @@ export function Footer() {
 
           {/* Contact Information Card */}
           <div className="lg:col-span-4">
-            <div className="rounded-xl border border-forest/15 bg-white/90 p-6 shadow-sm">
+            <div className="rounded-xl border border-forest/15 bg-white/90 p-5 shadow-sm sm:p-6">
               <h3 className="font-serif text-lg font-bold text-forest">
                 Contact & Location
               </h3>
-              <div className="mt-4 space-y-3.5 text-sm text-charcoal/85">
+              <div className="mt-4 space-y-3.5 text-xs text-charcoal/85 sm:text-sm">
                 <div className="flex items-start gap-2.5">
                   <MapPin
-                    className="mt-1 h-4 w-4 shrink-0 text-gold-dark"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark"
                     aria-hidden="true"
                   />
                   <address className="not-italic leading-relaxed">
@@ -110,11 +110,11 @@ export function Footer() {
                 <div className="pt-2">
                   <Link
                     href="/contact"
-                    className="group/btn inline-flex items-center gap-2 rounded-md border border-forest bg-forest px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-ivory transition-colors hover:bg-forest-light"
+                    className="group/btn inline-flex w-full items-center justify-center gap-2 rounded-md border border-forest bg-forest px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-forest-dark sm:w-auto"
                   >
                     <span>Send an Enquiry</span>
                     <ArrowRight
-                      className="h-3.5 w-3.5 text-gold transition-transform duration-200 group-hover/btn:translate-x-1"
+                      className="h-3.5 w-3.5 text-gold transition-all duration-200 group-hover/btn:translate-x-1 group-hover/btn:text-forest-dark"
                       aria-hidden="true"
                     />
                   </Link>
@@ -124,7 +124,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-forest/10 pt-8 text-xs text-muted sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-forest/10 pt-6 text-center text-xs text-muted sm:mt-14 sm:flex-row sm:pt-8 sm:text-left">
           <p>
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
