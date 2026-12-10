@@ -52,9 +52,9 @@ export function Header() {
           {/* Brand Logo + Wordmark */}
           <Link
             href="/"
-            className="group flex shrink-0 items-center gap-2.5 leading-none focus:outline-none"
+            className="group flex min-w-0 shrink items-center gap-2 leading-none focus:outline-none sm:gap-2.5 lg:shrink-0"
           >
-            <div className="relative h-10 w-10 shrink-0 sm:h-11 sm:w-11">
+            <div className="relative h-8 w-8 shrink-0 sm:h-10 sm:w-10 lg:h-11 lg:w-11">
               <Image
                 src="/images/brand/logo.png"
                 alt={`${siteConfig.name} emblem`}
@@ -64,8 +64,8 @@ export function Header() {
                 sizes="44px"
               />
             </div>
-            <div className="flex flex-col">
-              <span className="whitespace-nowrap font-serif text-base font-bold tracking-[0.06em] text-forest transition-colors duration-200 group-hover:text-forest-light xl:text-lg">
+            <div className="flex min-w-0 flex-col">
+              <span className="truncate whitespace-nowrap font-serif text-[13px] font-bold tracking-[0.04em] text-forest transition-colors duration-200 group-hover:text-forest-light sm:text-base sm:tracking-[0.06em] xl:text-lg">
                 {siteConfig.name}
               </span>
               <span className="mt-1 hidden items-center gap-1.5 whitespace-nowrap text-[8.5px] font-medium uppercase tracking-[0.16em] text-gold-dark xl:flex">

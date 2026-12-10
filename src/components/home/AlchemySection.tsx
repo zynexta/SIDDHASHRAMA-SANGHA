@@ -180,8 +180,8 @@ export function AlchemySection() {
                   className="absolute inset-0 bg-gradient-to-t from-forest-dark/90 via-forest-dark/15 to-transparent"
                   aria-hidden="true"
                 />
-                <div className="absolute bottom-5 left-[24%] right-3 z-30 flex justify-center">
-                  <span className="inline-block whitespace-nowrap rounded-full border border-white/25 bg-forest-dark/45 px-3 py-1 text-[8px] font-semibold uppercase tracking-[0.12em] text-ivory shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md sm:text-[9px]">
+                <div className="absolute bottom-5 left-2 right-2 z-30 flex justify-center sm:left-[24%] sm:right-3">
+                  <span className="inline-block whitespace-nowrap rounded-full border border-white/25 bg-forest-dark/45 px-2.5 py-1 text-[7px] font-semibold uppercase tracking-[0.1em] text-ivory shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md sm:px-3 sm:text-[9px] sm:tracking-[0.12em]">
                     {ARCHIVE_ITEMS[0].label}
                   </span>
                 </div>
@@ -212,7 +212,7 @@ export function AlchemySection() {
                   aria-hidden="true"
                 />
                 <div className="absolute bottom-6 left-1 right-1 flex justify-center">
-                  <span className="inline-block whitespace-nowrap rounded-full border border-white/25 bg-forest-dark/45 px-2.5 py-1 text-center text-[7.5px] font-semibold uppercase tracking-[0.06em] text-ivory shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md sm:text-[8px]">
+                  <span className="inline-block rounded-full border border-white/25 bg-forest-dark/45 px-2 py-1 text-center text-[6.5px] font-semibold uppercase leading-tight tracking-[0.04em] text-ivory shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md sm:whitespace-nowrap sm:px-2.5 sm:text-[8px] sm:tracking-[0.06em]">
                     {ARCHIVE_ITEMS[1].label}
                   </span>
                 </div>
@@ -243,7 +243,7 @@ export function AlchemySection() {
                   aria-hidden="true"
                 />
                 <div className="absolute bottom-6 left-1 right-1 flex justify-center">
-                  <span className="inline-block whitespace-nowrap rounded-full border border-white/25 bg-forest-dark/45 px-2.5 py-1 text-center text-[7.5px] font-semibold uppercase tracking-[0.08em] text-ivory shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md sm:text-[8px]">
+                  <span className="inline-block rounded-full border border-white/25 bg-forest-dark/45 px-2 py-1 text-center text-[6.5px] font-semibold uppercase leading-tight tracking-[0.05em] text-ivory shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md sm:whitespace-nowrap sm:px-2.5 sm:text-[8px] sm:tracking-[0.08em]">
                     {ARCHIVE_ITEMS[2].label}
                   </span>
                 </div>

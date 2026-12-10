@@ -37,7 +37,7 @@ export function CourseFilters({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search courses by title or topic..."
             aria-label="Search courses"
-            className="w-full rounded-lg border border-forest/20 bg-ivory/60 py-2.5 pl-10 pr-4 text-sm text-charcoal placeholder:text-charcoal/50 transition-colors focus:border-forest focus:bg-white focus:outline-none"
+            className="w-full appearance-none rounded-lg border border-forest/20 bg-ivory/60 py-2.5 pl-10 pr-4 text-base text-charcoal placeholder:text-charcoal/50 transition-colors focus:border-forest focus:bg-white focus:outline-none sm:text-sm"
           />
         </div>
 

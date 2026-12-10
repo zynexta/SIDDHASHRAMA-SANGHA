@@ -53,7 +53,7 @@ export function ProductCard({ product }: ProductCardProps) {
             {product.packInformation}
           </div>
 
-          <div className="mt-2.5 flex flex-wrap items-center gap-2">
+          <div className="mt-2.5 flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
             <Link
               href={`/medicines/${product.slug}`}
               className="group/btn inline-flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-forest bg-forest px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.09em] text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-forest-dark"
