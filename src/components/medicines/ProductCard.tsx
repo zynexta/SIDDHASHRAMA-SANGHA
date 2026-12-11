@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { MedicineProduct } from "@/types";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { MedicineLabelImage } from "./MedicineLabelImage";
 
 interface ProductCardProps {
   product: MedicineProduct;
@@ -15,19 +15,9 @@ export function ProductCard({ product }: ProductCardProps) {
     <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-forest/25 bg-white shadow-[0_6px_22px_rgba(5,45,27,0.06)] ring-1 ring-inset ring-forest/5 transition-all duration-300 hover:-translate-y-1 hover:border-forest/65 hover:shadow-[0_16px_36px_rgba(5,45,27,0.12)]">
       <Link
         href={`/medicines/${product.slug}`}
-        className="relative aspect-[16/10] w-full overflow-hidden bg-sand"
+        className="block w-full overflow-hidden bg-white"
       >
-        <Image
-          src={product.image}
-          alt={product.name}
-          fill
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-          sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-forest-dark/45 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-50"
-          aria-hidden="true"
-        />
+        <MedicineLabelImage name={product.name} size="card" />
       </Link>
 
       <div className="flex flex-1 flex-col p-3.5 sm:p-4">

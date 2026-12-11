@@ -3,16 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import {
-  ArrowUpRight,
-  ChevronDown,
-  GraduationCap,
-  Landmark,
-  MessageCircle,
-  ScrollText,
-  Sparkles,
-  Wind,
-} from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { homeContent } from "@/data/site-content";
 import { Container } from "@/components/shared/Container";
 
@@ -22,48 +13,33 @@ const fadeUp = (delay: number) => ({
   transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] as const },
 });
 
-const QUICK_ACCESS_PAGES = [
+const HERO_ARCH_CARDS = [
   {
     title: "Traditional Medicines",
-    subtitle: "46 Classical Formulations",
+    subtitle: "46 Formulations",
     href: "/medicines",
     image: "/images/medicines/thailam.jpg",
-    icon: Sparkles,
+    offsetClass: "sm:mt-10",
+    heightClass: "h-[240px] sm:h-[310px]",
+    delay: 0.28,
   },
   {
     title: "Courses & Training",
-    subtitle: "12 Specialised Programmes",
+    subtitle: "12 Programmes",
     href: "/courses",
     image: "/images/courses/naadi-pariksha.jpg",
-    icon: GraduationCap,
+    offsetClass: "sm:mt-0",
+    heightClass: "h-[260px] sm:h-[345px]",
+    delay: 0.18,
   },
   {
     title: "Siddha Alchemy",
     subtitle: "Rasavata & Texts",
     href: "/siddha-alchemy",
     image: "/images/heritage/alchemy-palm-leaf.jpg",
-    icon: ScrollText,
-  },
-  {
-    title: "Yoga & Spirituality",
-    subtitle: "Inner Discipline",
-    href: "/yoga-spirituality",
-    image: "/images/yoga/yoga-heritage.jpg",
-    icon: Wind,
-  },
-  {
-    title: "About the Sangha",
-    subtitle: "Philosophy & Lineage",
-    href: "/about",
-    image: "/images/heritage/heritage-welcome.jpg",
-    icon: Landmark,
-  },
-  {
-    title: "Contact & Enquiries",
-    subtitle: "Admissions & WhatsApp",
-    href: "/contact",
-    image: "/images/heritage/enquiries-courtyard.jpg",
-    icon: MessageCircle,
+    offsetClass: "sm:mt-10",
+    heightClass: "h-[240px] sm:h-[310px]",
+    delay: 0.36,
   },
 ];
 
@@ -88,9 +64,9 @@ export function HeroSection() {
       />
 
       <Container className="relative z-10">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Column: Main Hero Typography & CTAs */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <motion.p
               {...fadeUp(0.05)}
               className="mb-3 text-xs font-semibold uppercase tracking-[0.26em] text-gold"
@@ -134,92 +110,60 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right Column: Glassmorphism Image-Backed Quick-Access Cards */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
-          >
-            <div className="rounded-2xl border border-white/20 bg-forest-dark/55 p-4 shadow-[0_24px_64px_rgba(0,0,0,0.45)] backdrop-blur-lg sm:p-5">
-              <div className="mb-3 flex items-center justify-between px-1">
-                <div className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
-                    Quick Access
-                  </span>
-                </div>
-                <span className="text-[10px] font-medium text-ivory/75">
-                  Explore Key Sections
-                </span>
-              </div>
+          {/* Right Column: Stepped Tri-Arch Quick-Access Showcase */}
+          <div className="lg:col-span-6">
+            <div className="grid grid-cols-3 items-start gap-2.5 sm:gap-4">
+              {HERO_ARCH_CARDS.map((card) => (
+                <motion.div
+                  key={card.href}
+                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: card.delay,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{ y: -6 }}
+                  className={card.offsetClass}
+                >
+                  <Link
+                    href={card.href}
+                    className={`group relative block ${card.heightClass} w-full overflow-hidden rounded-t-[100px] rounded-b-2xl border-2 border-white/50 bg-forest-dark shadow-[0_22px_50px_rgba(0,0,0,0.45)] transition-all duration-300 hover:border-gold`}
+                  >
+                    <Image
+                      src={card.image}
+                      alt={card.title}
+                      fill
+                      priority
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                      sizes="(max-width: 640px) 32vw, (max-width: 1024px) 28vw, 16vw"
+                    />
 
-              <div className="grid grid-cols-2 gap-2.5">
-                {QUICK_ACCESS_PAGES.map((item, idx) => {
-                  const Icon = item.icon;
-                  return (
-                    <motion.div
-                      key={item.href}
-                      initial={{ opacity: 0, y: 12, scale: 0.97 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      transition={{
-                        duration: 0.45,
-                        delay: 0.3 + idx * 0.055,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      whileHover={{ y: -3, scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                    >
-                      <Link
-                        href={item.href}
-                        className="group relative flex h-full min-h-[104px] flex-col justify-between overflow-hidden rounded-xl border border-white/20 bg-forest-dark/60 p-3.5 shadow-md transition-colors duration-300 hover:border-gold/75"
-                      >
-                        {/* Content-Related Background Image */}
-                        <Image
-                          src={item.image}
-                          alt={item.title}
-                          fill
-                          className="object-cover opacity-50 transition-all duration-500 ease-out group-hover:scale-110 group-hover:opacity-75"
-                          sizes="(max-width: 1024px) 45vw, 18vw"
-                        />
+                    {/* Dark-Green Readability Gradient */}
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-forest-dark/95 via-forest-dark/35 to-forest-dark/15 transition-opacity duration-300"
+                      aria-hidden="true"
+                    />
 
-                        {/* Frosted Dark-Green Glassmorphism Overlay */}
-                        <div
-                          className="absolute inset-0 bg-gradient-to-t from-forest-dark/95 via-forest-dark/65 to-forest-dark/35 transition-opacity duration-300 group-hover:via-forest-dark/55"
-                          aria-hidden="true"
-                        />
+                    {/* Top Center/Right Frosted Arrow */}
+                    <span className="absolute right-2.5 top-5 z-10 flex h-6 w-6 items-center justify-center rounded-full border border-white/30 bg-forest-dark/55 text-ivory backdrop-blur-md transition-all duration-200 group-hover:border-gold group-hover:bg-gold group-hover:text-forest-dark sm:right-3.5 sm:top-6 sm:h-7 sm:w-7">
+                      <ArrowUpRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                    </span>
 
-                        {/* Subtle Top Gold Sheen */}
-                        <span
-                          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px] origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100"
-                          aria-hidden="true"
-                        />
-
-                        <div className="relative z-10 flex items-center justify-between">
-                          <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/25 bg-white/10 text-gold backdrop-blur-md transition-colors duration-200 group-hover:border-gold group-hover:bg-gold group-hover:text-forest-dark">
-                            <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                          </span>
-                          <ArrowUpRight
-                            className="h-3.5 w-3.5 text-ivory/70 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold"
-                            aria-hidden="true"
-                          />
-                        </div>
-
-                        <div className="relative z-10 mt-3">
-                          <p className="font-serif text-sm font-bold leading-tight text-ivory transition-colors group-hover:text-gold-warm">
-                            {item.title}
-                          </p>
-                          <p className="mt-0.5 line-clamp-1 text-[10px] text-ivory/80">
-                            {item.subtitle}
-                          </p>
-                        </div>
-                      </Link>
-                    </motion.div>
-                  );
-                })}
-              </div>
+                    {/* Bottom Frosted Glassmorphism Label */}
+                    <div className="absolute inset-x-1.5 bottom-2.5 z-10 rounded-xl border border-white/20 bg-forest-dark/60 px-2 py-2 text-center backdrop-blur-md transition-colors duration-300 group-hover:border-gold/55 sm:inset-x-2.5 sm:bottom-3 sm:px-3 sm:py-2.5">
+                      <p className="font-serif text-[11px] font-bold leading-tight text-ivory transition-colors group-hover:text-gold-warm sm:text-sm">
+                        {card.title}
+                      </p>
+                      <p className="mt-0.5 hidden text-[9.5px] font-medium uppercase tracking-[0.12em] text-gold/90 sm:block">
+                        {card.subtitle}
+                      </p>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
             </div>
-          </motion.div>
+          </div>
         </div>
       </Container>
 

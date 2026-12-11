@@ -47,7 +47,7 @@ export const courses: CourseProgramme[] = [
       "Offline practical sessions conducted under qualified supervision.",
     safetyNote:
       "Any practical work involving hazardous mineral or traditional substances requires suitable facilities, specialist supervision, protective measures, and compliance with applicable laws.",
-    image: "/images/heritage/alchemy-manuscripts.jpg",
+    image: "/images/heritage/alchemy-palm-leaf.jpg",
   },
   {
     id: 3,
@@ -69,7 +69,7 @@ export const courses: CourseProgramme[] = [
     ],
     eligibility: "Open to sincere learners interested in foundational Mudra practices.",
     practicalInfo: "Delivered online over five hours with guided practice.",
-    image: "/images/yoga/yoga-heritage.jpg",
+    image: "/images/yoga/yoga-meditation-inset.jpg",
   },
   {
     id: 4,
@@ -92,7 +92,7 @@ export const courses: CourseProgramme[] = [
       "Suitable for learners with foundational familiarity with Mudra practices; contact for batch eligibility.",
     practicalInfo:
       "Two-day offline intensive; an online version may be offered in selected batches.",
-    image: "/images/yoga/yoga-heritage.jpg",
+    image: "/images/courses/mudra-advanced.jpg",
   },
   {
     id: 5,
@@ -114,7 +114,7 @@ export const courses: CourseProgramme[] = [
     eligibility: "Advanced instruction is subject to eligibility and traditional guidance.",
     practicalInfo:
       "Available in online and offline formats; offline programme generally includes four theory classes arranged as one Sunday per month.",
-    image: "/images/yoga/yoga-heritage.jpg",
+    image: "/images/courses/sara-yogam.jpg",
   },
   {
     id: 6,
@@ -140,7 +140,7 @@ export const courses: CourseProgramme[] = [
     practicalInfo: "Monthly offline practical sessions.",
     safetyNote:
       "Any practical work involving hazardous mineral or arsenical substances requires suitable facilities, specialist supervision, protective measures and compliance with applicable laws.",
-    image: "/images/heritage/alchemy-manuscripts.jpg",
+    image: "/images/heritage/alchemy-hero.jpg",
   },
   {
     id: 7,
@@ -163,7 +163,7 @@ export const courses: CourseProgramme[] = [
     eligibility:
       "Intended for qualified practitioners and eligible learners; contact for admission criteria.",
     practicalInfo: "Twelve-day offline programme with supervised practical training.",
-    image: "/images/heritage/heritage-welcome.jpg",
+    image: "/images/courses/thokkanam.jpg",
   },
   {
     id: 8,
@@ -187,7 +187,7 @@ export const courses: CourseProgramme[] = [
     practicalInfo: "Eighteen-month offline programme with practical demonstrations.",
     safetyNote:
       "The programme emphasises appropriate supervision, responsible practice and recognition of the need for qualified medical care.",
-    image: "/images/heritage/heritage-welcome.jpg",
+    image: "/images/courses/varma-kalai.jpg",
   },
   {
     id: 9,
@@ -211,7 +211,7 @@ export const courses: CourseProgramme[] = [
     ],
     eligibility: "Contact Siddhashrama Sangha for admission eligibility and schedule.",
     practicalInfo: "Two-year offline programme.",
-    image: "/images/hero/hero-siddha.jpg",
+    image: "/images/heritage/alchemy-botanicals.jpg",
   },
   {
     id: 10,
@@ -233,7 +233,7 @@ export const courses: CourseProgramme[] = [
     ],
     eligibility: "Open to sincere learners; contact for batch details.",
     practicalInfo: "Four-day offline practical workshop.",
-    image: "/images/heritage/heritage-welcome.jpg",
+    image: "/images/medicines/thailam.jpg",
   },
   {
     id: 11,
@@ -275,7 +275,7 @@ export const courses: CourseProgramme[] = [
     practicalInfo: "Three consecutive days.",
     safetyNote:
       "This is an exploratory educational programme and does not establish medical or therapeutic claims.",
-    image: "/images/heritage/alchemy-manuscripts.jpg",
+    image: "/images/courses/emrt-programme.jpg",
   },
 ];
 

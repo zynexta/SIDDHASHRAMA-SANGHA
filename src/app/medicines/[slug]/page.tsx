@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -16,6 +15,7 @@ import { approvedMedicines } from "@/data/medicines";
 import { Container } from "@/components/shared/Container";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { ProductCard } from "@/components/medicines/ProductCard";
+import { MedicineLabelImage } from "@/components/medicines/MedicineLabelImage";
 import { FadeIn } from "@/components/shared/MotionPrimitives";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -78,15 +78,8 @@ export default async function MedicineDetailPage({
                   className="pointer-events-none absolute -bottom-3 -right-3 top-3 left-3 hidden rounded-2xl border border-gold/45 sm:block"
                   aria-hidden="true"
                 />
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border-2 border-white bg-sand shadow-[0_20px_50px_rgba(5,45,27,0.12)] ring-1 ring-forest/15">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    priority
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                  />
+                <div className="overflow-hidden rounded-2xl border-2 border-white bg-white shadow-[0_20px_50px_rgba(5,45,27,0.12)] ring-1 ring-forest/15">
+                  <MedicineLabelImage name={product.name} size="detail" priority />
                 </div>
               </div>
 
