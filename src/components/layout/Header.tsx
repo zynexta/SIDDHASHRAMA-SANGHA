@@ -17,9 +17,31 @@ export function Header() {
     null
   );
   const popoverRef = useRef<HTMLDivElement | null>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
   const isHome = pathname === "/";
   const onDarkHero = isHome && !scrolled;
+
+  const openPopover = (name: "location" | "phone") => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setActivePopover(name);
+  };
+
+  const scheduleClosePopover = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setActivePopover(null);
+    }, 180);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -256,10 +278,10 @@ export function Header() {
             <div
               className="relative"
               onPointerEnter={(e) => {
-                if (e.pointerType === "mouse") setActivePopover("location");
+                if (e.pointerType === "mouse") openPopover("location");
               }}
               onPointerLeave={(e) => {
-                if (e.pointerType === "mouse") setActivePopover(null);
+                if (e.pointerType === "mouse") scheduleClosePopover();
               }}
             >
               <motion.button
@@ -290,25 +312,27 @@ export function Header() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.96 }}
                     transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                    className="fixed right-4 top-[72px] z-50 w-64 rounded-xl border border-white/85 bg-forest-dark/95 p-4 text-xs text-ivory shadow-[0_20px_48px_rgba(3,36,23,0.42)] backdrop-blur-md sm:absolute sm:right-0 sm:top-full sm:mt-3"
+                    className="fixed right-4 top-[72px] z-50 w-64 sm:absolute sm:right-0 sm:top-full sm:pt-3"
                   >
-                    <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-ivory/80">
-                      <MapPin className="h-3 w-3 text-white" aria-hidden="true" />
-                      <span>Location</span>
-                    </span>
-                    <span className="mt-2 block text-[12.5px] leading-relaxed text-ivory">
-                      {siteConfig.address.short}
-                    </span>
-                    <a
-                      href={siteConfig.address.directionsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setActivePopover(null)}
-                      className="mt-3.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white bg-white px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-forest transition-colors hover:border-gold hover:bg-gold hover:text-forest-dark"
-                    >
-                      <span>Open in Maps</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
+                    <div className="rounded-xl border border-white/85 bg-forest-dark/95 p-4 text-xs text-ivory shadow-[0_20px_48px_rgba(3,36,23,0.42)] backdrop-blur-md">
+                      <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-ivory/80">
+                        <MapPin className="h-3 w-3 text-white" aria-hidden="true" />
+                        <span>Location</span>
+                      </span>
+                      <span className="mt-2 block text-[12.5px] leading-relaxed text-ivory">
+                        {siteConfig.address.short}
+                      </span>
+                      <a
+                        href={siteConfig.address.directionsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setActivePopover(null)}
+                        className="mt-3.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white bg-white px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-forest transition-colors hover:border-gold hover:bg-gold hover:text-forest-dark"
+                      >
+                        <span>Open in Maps</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -318,10 +342,10 @@ export function Header() {
             <div
               className="relative"
               onPointerEnter={(e) => {
-                if (e.pointerType === "mouse") setActivePopover("phone");
+                if (e.pointerType === "mouse") openPopover("phone");
               }}
               onPointerLeave={(e) => {
-                if (e.pointerType === "mouse") setActivePopover(null);
+                if (e.pointerType === "mouse") scheduleClosePopover();
               }}
             >
               <motion.button
@@ -350,23 +374,25 @@ export function Header() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.96 }}
                     transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                    className="fixed right-4 top-[72px] z-50 w-60 rounded-xl border border-white/85 bg-forest-dark/95 p-4 text-xs text-ivory shadow-[0_20px_48px_rgba(3,36,23,0.42)] backdrop-blur-md sm:absolute sm:right-0 sm:top-full sm:mt-3"
+                    className="fixed right-4 top-[72px] z-50 w-60 sm:absolute sm:right-0 sm:top-full sm:pt-3"
                   >
-                    <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-ivory/80">
-                      <Phone className="h-3 w-3 text-white" aria-hidden="true" />
-                      <span>Phone / WhatsApp</span>
-                    </span>
-                    <span className="mt-2 block text-[14px] font-semibold tracking-[0.02em] text-ivory">
-                      {siteConfig.phone}
-                    </span>
-                    <a
-                      href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
-                      onClick={() => setActivePopover(null)}
-                      className="mt-3.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white bg-white px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-forest transition-colors hover:border-gold hover:bg-gold hover:text-forest-dark"
-                    >
-                      <span>Call Now</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
+                    <div className="rounded-xl border border-white/85 bg-forest-dark/95 p-4 text-xs text-ivory shadow-[0_20px_48px_rgba(3,36,23,0.42)] backdrop-blur-md">
+                      <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-ivory/80">
+                        <Phone className="h-3 w-3 text-white" aria-hidden="true" />
+                        <span>Phone / WhatsApp</span>
+                      </span>
+                      <span className="mt-2 block text-[14px] font-semibold tracking-[0.02em] text-ivory">
+                        {siteConfig.phone}
+                      </span>
+                      <a
+                        href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
+                        onClick={() => setActivePopover(null)}
+                        className="mt-3.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white bg-white px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-forest transition-colors hover:border-gold hover:bg-gold hover:text-forest-dark"
+                      >
+                        <span>Call Now</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
