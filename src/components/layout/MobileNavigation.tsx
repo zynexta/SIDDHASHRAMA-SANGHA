@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { mainNav, siteConfig } from "@/config/site";
 
-export function MobileNavigation() {
+export function MobileNavigation({ onDark = false }: { onDark?: boolean }) {
   const [open, setOpen] = useState(false);
   const [heritageOpen, setHeritageOpen] = useState(false);
   const pathname = usePathname();
@@ -26,7 +26,11 @@ export function MobileNavigation() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-forest/25 bg-white/80 text-forest transition-colors hover:border-forest hover:bg-sand sm:h-10 sm:w-10"
+        className={`inline-flex h-9 w-9 items-center justify-center rounded-md border transition-colors sm:h-10 sm:w-10 ${
+          onDark
+            ? "border-white/30 bg-white/10 text-ivory backdrop-blur-sm hover:border-gold hover:bg-white/20"
+            : "border-forest/25 bg-white/80 text-forest hover:border-forest hover:bg-sand"
+        }`}
       >
         {open ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
       </button>
