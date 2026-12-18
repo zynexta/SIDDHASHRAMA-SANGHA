@@ -252,7 +252,7 @@ export function HeroSection() {
                         Courses &amp; Specialised Training
                       </p>
                       <p className="mt-0.5 text-[9.5px] text-ivory/85 sm:text-[11px]">
-                        12 Programmes • Online &amp; Offline Batches
+                        13 Programmes • Online &amp; Offline Batches
                       </p>
                     </div>
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold-warm text-forest-dark shadow-sm transition-transform duration-200 group-hover:scale-110">

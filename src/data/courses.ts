@@ -277,5 +277,27 @@ export const courses: CourseProgramme[] = [
       "This is an exploratory educational programme and does not establish medical or therapeutic claims.",
     image: "/images/courses/emrt-programme.jpg",
   },
+  {
+    id: 13,
+    slug: "vasi-yogam-siva-rajayogam",
+    title: "Vasi Yogam / Siva Rajayogam",
+    mode: "Offline",
+    duration: "6 days",
+    shortDescription:
+      "An ancient Pranayama-Dhyana technique used by Himalayan Yogis and South Indian Siddhars — a rare opportunity to learn secret Tamil traditional yoga tools and techniques.",
+    overview:
+      "Vasi Yogam is an ancient Pranayama-Dhyana technique used by Himalayan Yogis and South Indian Siddhars. This six-day offline course offers a rare opportunity to learn secret Tamil traditional yoga tools, Siva Rajayoga methods, and specialised teachings from Tamil Masters, with Deeksha / initiation provided free of charge.",
+    topics: [
+      "Ancient Siddha Yogic techniques",
+      "Traditional Siva Rajayoga methods",
+      "Specialised teachings from Tamil Masters",
+      "Deeksha / initiation (provided free of charge)",
+    ],
+    eligibility:
+      "Open to sincere seekers; Deeksha / initiation is provided free of charge.",
+    practicalInfo:
+      "6-day offline course with guided Pranayama-Dhyana instruction and initiation.",
+    image: "/images/courses/vasi-yogam.jpg",
+  },
 ];
 

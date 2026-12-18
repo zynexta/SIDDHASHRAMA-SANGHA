@@ -303,7 +303,7 @@ export default async function CourseDetailPage({
               href="/courses"
               className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold transition-colors hover:text-ivory"
             >
-              <span>View All 12 Programmes</span>
+              <span>View All {courses.length} Programmes</span>
             </Link>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
